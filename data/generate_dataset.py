@@ -8,7 +8,7 @@ Generates a realistic sales dataset (~9,400 rows) with:
 - Category-specific profit margins
 - Intentional data quality issues for cleaning practice
 
-Author: Navyan
+Author: Devasya Patel
 Project: Sales Data Analysis Dashboard
 """
 

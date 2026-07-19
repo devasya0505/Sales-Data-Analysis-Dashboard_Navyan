@@ -10,7 +10,7 @@ Loads the raw sales dataset, identifies and fixes data quality issues:
 6. Validate data types
 7. Export cleaned dataset
 
-Author: Navyan
+Author: Devasya Patel
 Project: Sales Data Analysis Dashboard
 """
 

@@ -1,259 +1,352 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Interactive Sales Data Analysis Dashboard — Track sales performance, profit trends, and regional growth with real-time filtering and visualizations.">
-    <title>Sales Data Analysis Dashboard | Navyan</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive Sales Data Analysis Dashboard — Track sales performance, profit trends, and regional growth with real-time filtering and visualizations."
+    />
+    <title>Sales Data Analysis Dashboard | Devasya Patel</title>
 
     <!-- Favicon (data URI) -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>"
+    />
 
     <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
     <!-- Dashboard Styles -->
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <!-- Loading Overlay -->
     <div id="loading-overlay" class="loading-overlay">
-        <div class="loading-spinner"></div>
-        <p class="loading-text">Loading dashboard data...</p>
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Loading dashboard data...</p>
     </div>
 
     <!-- Main Content -->
     <div class="container">
+      <!-- ═══ Header ═══ -->
+      <header class="header">
+        <div class="header-content">
+          <div class="header-left">
+            <div class="logo-icon">📈</div>
+            <div>
+              <h1>Sales Analytics Dashboard</h1>
+              <p class="header-subtitle">
+                Superstore Performance Overview · 2020–2023
+              </p>
+            </div>
+          </div>
+          <div class="header-right">
+            <button
+              class="theme-toggle"
+              id="theme-toggle"
+              title="Toggle Light/Dark Theme"
+              aria-label="Toggle Light/Dark Theme"
+            >
+              <svg
+                class="sun-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg
+                class="moon-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                ></path>
+              </svg>
+            </button>
+            <span class="last-updated">Data: 2020–2023 · 8,003 records</span>
+          </div>
+        </div>
+      </header>
 
-        <!-- ═══ Header ═══ -->
-        <header class="header">
-            <div class="header-content">
-                <div class="header-left">
-                    <div class="logo-icon">📊</div>
-                    <div>
-                        <h1>Sales Analytics Dashboard</h1>
-                        <p class="header-subtitle">Superstore Performance Overview · 2020–2023</p>
-                    </div>
-                </div>
-                <div class="header-right">
-                    <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Theme" aria-label="Toggle Light/Dark Theme">
-                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                    </button>
-                    <span class="last-updated">Data: 2020–2023 · 8,003 records</span>
-                </div>
-            </div>
-        </header>
-
-        <!-- ═══ KPI Cards ═══ -->
-        <section class="kpi-grid" id="kpi-section">
-            <!-- Card 1: Total Sales -->
-            <div class="kpi-card" id="kpi-card-sales">
-                <div class="kpi-card-header">
-                    <span class="kpi-label">Total Sales</span>
-                    <div class="kpi-icon">💰</div>
-                </div>
-                <div class="kpi-value" id="kpi-total-sales" data-current-value="0">$0</div>
-                <div class="kpi-subtitle" id="kpi-items-text">Loading...</div>
-            </div>
-
-            <!-- Card 2: Total Profit -->
-            <div class="kpi-card" id="kpi-card-profit">
-                <div class="kpi-card-header">
-                    <span class="kpi-label">Total Profit</span>
-                    <div class="kpi-icon">📈</div>
-                </div>
-                <div class="kpi-value" id="kpi-total-profit" data-current-value="0">$0</div>
-                <div class="kpi-subtitle" id="kpi-profit-margin-text">Loading...</div>
-            </div>
-
-            <!-- Card 3: Total Orders -->
-            <div class="kpi-card" id="kpi-card-orders">
-                <div class="kpi-card-header">
-                    <span class="kpi-label">Total Orders</span>
-                    <div class="kpi-icon">📦</div>
-                </div>
-                <div class="kpi-value" id="kpi-total-orders" data-current-value="0">0</div>
-                <div class="kpi-subtitle">Unique order transactions</div>
-            </div>
-
-            <!-- Card 4: Avg Order Value -->
-            <div class="kpi-card" id="kpi-card-aov">
-                <div class="kpi-card-header">
-                    <span class="kpi-label">Avg Order Value</span>
-                    <div class="kpi-icon">💵</div>
-                </div>
-                <div class="kpi-value" id="kpi-avg-order" data-current-value="0">$0</div>
-                <div class="kpi-subtitle">Revenue per order</div>
-            </div>
-        </section>
-
-        <!-- ═══ Filter Bar ═══ -->
-        <div class="filter-bar" id="filter-bar">
-            <div class="filter-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>
-                </svg>
-                Filters
-            </div>
-            <div class="filter-group">
-                <select class="filter-select" id="filter-region" aria-label="Filter by Region">
-                    <option value="">All Regions</option>
-                </select>
-                <select class="filter-select" id="filter-category" aria-label="Filter by Category">
-                    <option value="">All Categories</option>
-                </select>
-                <select class="filter-select" id="filter-year" aria-label="Filter by Year">
-                    <option value="">All Years</option>
-                </select>
-            </div>
-            <div class="filter-action-group" style="display: flex; gap: 12px; align-items: center;">
-                <button class="btn-export" id="btn-export-data" title="Export current filtered data to CSV">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; margin-right: 6px; vertical-align: middle;">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    Export CSV
-                </button>
-                <button class="btn-reset" id="btn-reset-filters">Reset Filters</button>
-            </div>
+      <!-- ═══ KPI Cards ═══ -->
+      <section class="kpi-grid" id="kpi-section">
+        <!-- Card 1: Total Sales -->
+        <div class="kpi-card" id="kpi-card-sales">
+          <div class="kpi-card-header">
+            <span class="kpi-label">Total Sales</span>
+            <div class="kpi-icon">💰</div>
+          </div>
+          <div class="kpi-value" id="kpi-total-sales" data-current-value="0">
+            $0
+          </div>
+          <div class="kpi-subtitle" id="kpi-items-text">Loading...</div>
         </div>
 
-        <!-- ═══ Charts Grid ═══ -->
-        <section class="charts-grid" id="charts-section">
+        <!-- Card 2: Total Profit -->
+        <div class="kpi-card" id="kpi-card-profit">
+          <div class="kpi-card-header">
+            <span class="kpi-label">Total Profit</span>
+            <div class="kpi-icon">📈</div>
+          </div>
+          <div class="kpi-value" id="kpi-total-profit" data-current-value="0">
+            $0
+          </div>
+          <div class="kpi-subtitle" id="kpi-profit-margin-text">Loading...</div>
+        </div>
 
-            <!-- Chart 1: Monthly Sales Trend -->
-            <div class="chart-card full-width" id="chart-card-trend">
-                <div class="chart-header">
-                    <h2 class="chart-title">Monthly Sales & Profit Trend</h2>
-                    <span class="chart-badge">Time Series</span>
-                </div>
-                <div class="chart-container">
-                    <canvas id="chart-monthly-trend"></canvas>
-                </div>
-            </div>
+        <!-- Card 3: Total Orders -->
+        <div class="kpi-card" id="kpi-card-orders">
+          <div class="kpi-card-header">
+            <span class="kpi-label">Total Orders</span>
+            <div class="kpi-icon">📦</div>
+          </div>
+          <div class="kpi-value" id="kpi-total-orders" data-current-value="0">
+            0
+          </div>
+          <div class="kpi-subtitle">Unique order transactions</div>
+        </div>
 
-            <!-- Chart 2: Sales by Category -->
-            <div class="chart-card" id="chart-card-category">
-                <div class="chart-header">
-                    <h2 class="chart-title">Sales by Category</h2>
-                    <span class="chart-badge">Distribution</span>
-                </div>
-                <div class="chart-container">
-                    <canvas id="chart-category"></canvas>
-                </div>
-            </div>
+        <!-- Card 4: Avg Order Value -->
+        <div class="kpi-card" id="kpi-card-aov">
+          <div class="kpi-card-header">
+            <span class="kpi-label">Avg Order Value</span>
+            <div class="kpi-icon">💵</div>
+          </div>
+          <div class="kpi-value" id="kpi-avg-order" data-current-value="0">
+            $0
+          </div>
+          <div class="kpi-subtitle">Revenue per order</div>
+        </div>
+      </section>
 
-            <!-- Chart 3: Sales by Region -->
-            <div class="chart-card" id="chart-card-region">
-                <div class="chart-header">
-                    <h2 class="chart-title">Regional Performance</h2>
-                    <span class="chart-badge">Comparison</span>
-                </div>
-                <div class="chart-container">
-                    <canvas id="chart-region"></canvas>
-                </div>
-            </div>
+      <!-- ═══ Filter Bar ═══ -->
+      <div class="filter-bar" id="filter-bar">
+        <div class="filter-label">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
+          </svg>
+          Filters
+        </div>
+        <div class="filter-group">
+          <select
+            class="filter-select"
+            id="filter-region"
+            aria-label="Filter by Region"
+          >
+            <option value="">All Regions</option>
+          </select>
+          <select
+            class="filter-select"
+            id="filter-category"
+            aria-label="Filter by Category"
+          >
+            <option value="">All Categories</option>
+          </select>
+          <select
+            class="filter-select"
+            id="filter-year"
+            aria-label="Filter by Year"
+          >
+            <option value="">All Years</option>
+          </select>
+        </div>
+        <div
+          class="filter-action-group"
+          style="display: flex; gap: 12px; align-items: center"
+        >
+          <button
+            class="btn-export"
+            id="btn-export-data"
+            title="Export current filtered data to CSV"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="
+                width: 16px;
+                height: 16px;
+                margin-right: 6px;
+                vertical-align: middle;
+              "
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export CSV
+          </button>
+          <button class="btn-reset" id="btn-reset-filters">
+            Reset Filters
+          </button>
+        </div>
+      </div>
 
-            <!-- Chart 4: Top 10 Products -->
-            <div class="chart-card" id="chart-card-products">
-                <div class="chart-header">
-                    <h2 class="chart-title">Top 10 Products by Profit</h2>
-                    <span class="chart-badge">Ranking</span>
-                </div>
-                <div class="chart-container">
-                    <canvas id="chart-top-products"></canvas>
-                </div>
-            </div>
+      <!-- ═══ Charts Grid ═══ -->
+      <section class="charts-grid" id="charts-section">
+        <!-- Chart 1: Monthly Sales Trend -->
+        <div class="chart-card full-width" id="chart-card-trend">
+          <div class="chart-header">
+            <h2 class="chart-title">Monthly Sales & Profit Trend</h2>
+            <span class="chart-badge">Time Series</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-monthly-trend"></canvas>
+          </div>
+        </div>
 
-            <!-- Chart 5: Sub-Category Performance -->
-            <div class="chart-card" id="chart-card-subcategory">
-                <div class="chart-header">
-                    <h2 class="chart-title">Sub-Category Performance</h2>
-                    <span class="chart-badge">Breakdown</span>
-                </div>
-                <div class="chart-container">
-                    <canvas id="chart-subcategory"></canvas>
-                </div>
-            </div>
+        <!-- Chart 2: Sales by Category -->
+        <div class="chart-card" id="chart-card-category">
+          <div class="chart-header">
+            <h2 class="chart-title">Sales by Category</h2>
+            <span class="chart-badge">Distribution</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-category"></canvas>
+          </div>
+        </div>
 
-            <!-- Chart 6: Seasonal Pattern -->
-            <div class="chart-card full-width" id="chart-card-seasonal">
-                <div class="chart-header">
-                    <h2 class="chart-title">Seasonal Sales Pattern by Year</h2>
-                    <span class="chart-badge">Seasonality</span>
-                </div>
-                <div class="chart-container">
-                    <canvas id="chart-seasonal"></canvas>
-                </div>
-            </div>
+        <!-- Chart 3: Sales by Region -->
+        <div class="chart-card" id="chart-card-region">
+          <div class="chart-header">
+            <h2 class="chart-title">Regional Performance</h2>
+            <span class="chart-badge">Comparison</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-region"></canvas>
+          </div>
+        </div>
 
-        </section>
+        <!-- Chart 4: Top 10 Products -->
+        <div class="chart-card" id="chart-card-products">
+          <div class="chart-header">
+            <h2 class="chart-title">Top 10 Products by Profit</h2>
+            <span class="chart-badge">Ranking</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-top-products"></canvas>
+          </div>
+        </div>
 
-        <!-- ═══ Data Table ═══ -->
-        <section class="table-section" id="table-section">
-            <div class="table-header">
-                <h2 class="table-title">Sub-Category Summary</h2>
-                <span class="table-count" id="table-count">— sub-categories</span>
-            </div>
-            <div class="table-wrapper">
-                <div class="table-scroll">
-                    <table class="data-table" id="summary-table">
-                        <thead>
-                            <tr>
-                                <th data-sort="subCategory">Sub-Category</th>
-                                <th data-sort="category">Category</th>
-                                <th data-sort="sales">Sales</th>
-                                <th data-sort="profit">Profit</th>
-                                <th data-sort="quantity">Qty Sold</th>
-                                <th data-sort="orderCount">Orders</th>
-                                <th data-sort="profitMargin">Margin %</th>
-                            </tr>
-                        </thead>
-                        <tbody id="table-body">
-                            <!-- Populated by JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
+        <!-- Chart 5: Sub-Category Performance -->
+        <div class="chart-card" id="chart-card-subcategory">
+          <div class="chart-header">
+            <h2 class="chart-title">Sub-Category Performance</h2>
+            <span class="chart-badge">Breakdown</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-subcategory"></canvas>
+          </div>
+        </div>
 
-        <!-- ═══ Footer ═══ -->
-        <footer class="footer">
-            <p>Sales Data Analysis Dashboard &middot; Built by <strong>Navyan</strong> &middot; Data Analytics Internship Project</p>
-            <p style="margin-top: 4px;">Data: Superstore-style dataset (2020–2023) · Powered by Chart.js</p>
-        </footer>
+        <!-- Chart 6: Seasonal Pattern -->
+        <div class="chart-card full-width" id="chart-card-seasonal">
+          <div class="chart-header">
+            <h2 class="chart-title">Seasonal Sales Pattern by Year</h2>
+            <span class="chart-badge">Seasonality</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-seasonal"></canvas>
+          </div>
+        </div>
+      </section>
 
+      <!-- ═══ Data Table ═══ -->
+      <section class="table-section" id="table-section">
+        <div class="table-header">
+          <h2 class="table-title">Sub-Category Summary</h2>
+          <span class="table-count" id="table-count">— sub-categories</span>
+        </div>
+        <div class="table-wrapper">
+          <div class="table-scroll">
+            <table class="data-table" id="summary-table">
+              <thead>
+                <tr>
+                  <th data-sort="subCategory">Sub-Category</th>
+                  <th data-sort="category">Category</th>
+                  <th data-sort="sales">Sales</th>
+                  <th data-sort="profit">Profit</th>
+                  <th data-sort="quantity">Qty Sold</th>
+                  <th data-sort="orderCount">Orders</th>
+                  <th data-sort="profitMargin">Margin %</th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ Footer ═══ -->
+      <footer class="footer">
+        <p>
+          Sales Data Analysis Dashboard &middot; Built by
+          <strong>Devasya Patel</strong> &middot; Data Analytics Internship
+          Project
+        </p>
+        <p style="margin-top: 4px">
+          Data: Superstore-style dataset (2020–2023) · Powered by Chart.js
+        </p>
+      </footer>
     </div>
 
     <!-- Scroll to Top Button -->
-    <button class="scroll-to-top" id="scroll-to-top" title="Scroll to Top" aria-label="Scroll to top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
+    <button
+      class="scroll-to-top"
+      id="scroll-to-top"
+      title="Scroll to Top"
+      aria-label="Scroll to top"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
     </button>
 
     <!-- Dashboard Logic -->
     <script src="app.js"></script>
-
-</body>
+  </body>
 </html>

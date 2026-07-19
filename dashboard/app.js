@@ -5,7 +5,7 @@
  * implements filtering (Region, Category, Year), and manages
  * dynamic KPI card updates.
  *
- * Author: Navyan
+ * Author: Devasya Patel
  * Project: Sales Data Analysis Dashboard
  */
 

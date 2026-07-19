@@ -10,7 +10,7 @@ An interactive dashboard that helps a business track its **sales performance**, 
 |--------|---------|
 | **Project** | Task 1 — Sales Data Analysis Dashboard |
 | **Internship** | Data Analytics Internship |
-| **Author** | Navyan |
+| **Author** | Devasya Patel |
 | **Tools Used** | Python (pandas, matplotlib, seaborn), HTML/CSS/JS, Chart.js |
 | **Dataset** | Superstore-style sales data (8,003 rows, 2020–2023) |
 | **Key Features** | Data cleaning, analysis, interactive dashboard, Power BI export |

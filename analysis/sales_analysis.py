@@ -10,7 +10,7 @@ Key Metrics:
 - Monthly/yearly trends and seasonal patterns
 - Profit margin analysis
 
-Author: Navyan
+Author: Devasya Patel
 Project: Sales Data Analysis Dashboard
 """
 
