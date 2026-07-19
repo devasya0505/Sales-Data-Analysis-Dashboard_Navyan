@@ -1,0 +1,32 @@
+{
+  "kpis": {
+    "total_sales": 5839046.8,
+    "total_profit": 730972.84,
+    "total_orders": 3632,
+    "total_items": 23481,
+    "avg_order_value": 1607.67,
+    "profit_margin": 12.5
+  },
+  "categories": [
+    "Furniture",
+    "Office Supplies",
+    "Technology"
+  ],
+  "regions": [
+    "West",
+    "East",
+    "South",
+    "Central"
+  ],
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "segments": [
+    "Consumer",
+    "Home Office",
+    "Corporate"
+  ]
+}
